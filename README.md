@@ -15,7 +15,6 @@ No login screen. No empty dashboard. No fabricated scope.
 - [How It Works](#how-it-works)
 - [Tech Stack](#tech-stack)
 - [Getting Started (Local Development)](#getting-started-local-development)
-- [API Reference](#api-reference)
 - [Security & Privacy](#security--privacy)
 - [Project Structure](#project-structure)
 - [Roadmap](#roadmap)
