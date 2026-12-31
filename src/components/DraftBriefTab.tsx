@@ -1,4 +1,4 @@
-import { Check, Copy, Printer, RefreshCw } from "lucide-react";
+import { Check, Copy, Download, RefreshCw } from "lucide-react";
 import { useState } from "react";
 import { type CopyFormat, formatDraftBrief } from "../lib/export.ts";
 import type { BriefAnalysisResult, DraftBrief } from "../types/brief.ts";
@@ -75,8 +75,8 @@ export function DraftBriefTab({
             onClick={onPrint}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-[#0F2238] hover:bg-[#17314E] rounded-lg cursor-pointer whitespace-nowrap"
           >
-            <Printer className="w-3.5 h-3.5" />
-            Print PDF
+            <Download className="w-3.5 h-3.5" />
+            Download PDF
           </button>
         </div>
       </div>
