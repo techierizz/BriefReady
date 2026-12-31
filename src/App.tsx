@@ -667,12 +667,7 @@ export default function App() {
               {/* Sensitive-data reminder */}
               <p className="text-xs text-slate-600 bg-[#F8FAFC] border border-slate-200 rounded-lg px-3.5 py-2.5 leading-relaxed">
                 Before analyzing, remove passwords, payment details, personal identifiers, or
-                confidential material not needed for scoping. Live requests are processed
-                server-side by the Gemini API with{" "}
-                <code className="font-mono text-[11px] bg-white px-1 py-0.5 border border-slate-200 rounded">
-                  store: false
-                </code>{" "}
-                (subject to the provider’s retention terms). No account or database is used.
+                confidential material not needed for scoping.
               </p>
 
               {errorMessage && (
@@ -943,8 +938,6 @@ export default function App() {
       {/* Quiet Footer */}
       <footer className="no-print border-t border-slate-200 bg-white mt-12">
         <div className="max-w-7xl mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-          <span>BriefReady · Evidence-first project brief review</span>
-          <span>Session-only in memory · Review all outputs before sharing</span>
         </div>
       </footer>
     </div>
