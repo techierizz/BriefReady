@@ -1,4 +1,4 @@
-import { Check, Copy, Printer, RotateCcw } from "lucide-react";
+import { Check, Copy, Download, RotateCcw } from "lucide-react";
 import { useCallback, useState } from "react";
 import { DeliverablesTab } from "./components/DeliverablesTab.tsx";
 import { DraftBriefTab } from "./components/DraftBriefTab.tsx";
@@ -20,6 +20,7 @@ import {
   formatFullBriefPack,
   type QuestionTone,
 } from "./lib/export.ts";
+import { downloadBriefPdf } from "./lib/pdf.ts";
 import type {
   BriefAnalysisResult,
   BriefCategory,
@@ -667,7 +668,12 @@ export default function App() {
               {/* Sensitive-data reminder */}
               <p className="text-xs text-slate-600 bg-[#F8FAFC] border border-slate-200 rounded-lg px-3.5 py-2.5 leading-relaxed">
                 Before analyzing, remove passwords, payment details, personal identifiers, or
-                confidential material not needed for scoping.
+                confidential material not needed for scoping. Live requests are processed
+                server-side by the Gemini API with{" "}
+                <code className="font-mono text-[11px] bg-white px-1 py-0.5 border border-slate-200 rounded">
+                  store: false
+                </code>{" "}
+                (subject to the provider’s retention terms). No account or database is used.
               </p>
 
               {errorMessage && (
@@ -822,11 +828,11 @@ export default function App() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => window.print()}
+                  onClick={() => downloadBriefPdf(result, questionTone)}
                   className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-white bg-[#0F2238] hover:bg-[#17314E] rounded-lg cursor-pointer whitespace-nowrap"
                 >
-                  <Printer className="w-3.5 h-3.5" />
-                  Print brief PDF
+                  <Download className="w-3.5 h-3.5" />
+                  Download brief PDF
                 </button>
               </div>
             </div>
@@ -898,7 +904,7 @@ export default function App() {
                     result={result}
                     onUpdateDraftBrief={handleUpdateDraftBrief}
                     onSyncFromReview={handleSyncFromReview}
-                    onPrint={() => window.print()}
+                    onPrint={() => downloadBriefPdf(result, questionTone)}
                   />
                 )}
 
@@ -938,6 +944,8 @@ export default function App() {
       {/* Quiet Footer */}
       <footer className="no-print border-t border-slate-200 bg-white mt-12">
         <div className="max-w-7xl mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+          <span>BriefReady · Evidence-first project brief review</span>
+          <span>Session-only in memory · Review all outputs before sharing</span>
         </div>
       </footer>
     </div>
