@@ -1,0 +1,6 @@
+{
+  "name": "BriefReady",
+  "description": "Evidence-first project brief review workbench that separates confirmed requirements, unclear wording, missing decisions, and client questions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
